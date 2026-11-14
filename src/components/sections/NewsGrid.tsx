@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Newspaper, Calendar } from "lucide-react";
+import { SitePhoto } from "@/components/photos/SitePhoto";
 import { NEWS } from "@/data/news";
 import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -34,11 +35,20 @@ export function NewsGrid({ limit, showHeading = true }: { limit?: number; showHe
             <StaggerItem key={article.slug}>
               <Link href={`/actualites#${article.slug}`} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-navy-900/8 bg-white shadow-sm">
                 <div className="relative aspect-[16/10] overflow-hidden">
-                  <MediaPlaceholder
-                    tone={article.tone}
-                    icon={Newspaper}
-                    className="h-full w-full transition-transform duration-500 group-hover:scale-105"
-                    assetHint={`/public/images/actualites/${article.slug}.jpg`}
+                  <SitePhoto
+                    slot={`actualite:${article.slug}`}
+                    alt={article.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    empty={
+                      <MediaPlaceholder
+                        tone={article.tone}
+                        icon={Newspaper}
+                        className="h-full w-full transition-transform duration-500 group-hover:scale-105"
+                        assetHint={`/public/images/actualites/${article.slug}.jpg`}
+                      />
+                    }
                   />
                   <span className="absolute left-4 top-4 rounded-full bg-navy-950/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-gold-400 backdrop-blur-sm">
                     {article.category}

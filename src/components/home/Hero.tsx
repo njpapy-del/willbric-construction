@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
+import { SitePhoto } from "@/components/photos/SitePhoto";
 import { motion } from "framer-motion";
 import gsap from "gsap";
 import { ChevronDown } from "lucide-react";
@@ -34,8 +34,9 @@ export function Hero() {
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(212,175,55,0.16),transparent_45%),radial-gradient(circle_at_80%_0%,rgba(58,96,136,0.35),transparent_50%)]" />
         <div className="diag-pattern absolute inset-0" />
-        <Image
-          src="/images/team/equipe-chantier.jpg"
+        <SitePhoto
+          slot="hero"
+          fallbackSrc="/images/team/equipe-chantier.jpg"
           alt="L'équipe Willbric Construction sur un chantier"
           fill
           priority

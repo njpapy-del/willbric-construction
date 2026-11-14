@@ -7,6 +7,9 @@ import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { BackToTop } from "@/components/layout/BackToTop";
 import { Loader } from "@/components/layout/Loader";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
+import { PublicChrome } from "@/components/layout/PublicChrome";
+import { PhotosProvider } from "@/components/photos/PhotosProvider";
+import { getPhotoConfig } from "@/lib/photos/store";
 import { SITE_NAME, SITE_URL, DEFAULT_DESCRIPTION, organizationJsonLd } from "@/lib/seo";
 
 const poppins = Poppins({
@@ -58,11 +61,12 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const photoConfig = await getPhotoConfig();
   return (
     <html lang="fr" className={`${poppins.variable} ${montserrat.variable} h-full scroll-smooth antialiased`}>
       <body className="min-h-full flex flex-col bg-white text-navy-900">
@@ -70,14 +74,22 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }}
         />
-        <Loader />
-        <SmoothScrollProvider>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <WhatsAppButton />
-          <BackToTop />
-        </SmoothScrollProvider>
+        <PhotosProvider config={photoConfig}>
+          <PublicChrome>
+            <Loader />
+          </PublicChrome>
+          <SmoothScrollProvider>
+            <PublicChrome>
+              <Navbar />
+            </PublicChrome>
+            <main className="flex-1">{children}</main>
+            <PublicChrome>
+              <Footer />
+              <WhatsAppButton />
+              <BackToTop />
+            </PublicChrome>
+          </SmoothScrollProvider>
+        </PhotosProvider>
       </body>
     </html>
   );

@@ -1,4 +1,5 @@
 import { Camera, CheckCircle2, PlaneTakeoff } from "lucide-react";
+import { SitePhoto } from "@/components/photos/SitePhoto";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
 import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
@@ -48,11 +49,20 @@ export function DiasporaSection({ variant = "compact" }: { variant?: "compact" |
 
         <Reveal direction="right" delay={0.1} className="relative">
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/10 shadow-2xl">
-            <MediaPlaceholder
-              tone="gold"
-              icon={Camera}
-              className="h-full w-full"
-              assetHint="/public/images/diaspora/suivi-video-chantier.jpg"
+            <SitePhoto
+              slot="diaspora"
+              alt="Suivi vidéo à distance d'un chantier Willbric Construction"
+              fill
+              sizes="(max-width: 1024px) 90vw, 560px"
+              className="object-cover"
+              empty={
+                <MediaPlaceholder
+                  tone="gold"
+                  icon={Camera}
+                  className="h-full w-full"
+                  assetHint="/public/images/diaspora/suivi-video-chantier.jpg"
+                />
+              }
             />
           </div>
           <div className="absolute -bottom-6 -left-6 hidden rounded-xl border border-gold-500/30 bg-white px-6 py-4 shadow-xl sm:block">

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SitePhoto } from "@/components/photos/SitePhoto";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
 import { COMPANY } from "@/data/nav";
@@ -9,8 +9,9 @@ export function FounderSection({ variant = "compact" }: { variant?: "compact" | 
       <div className="container-wb grid gap-14 lg:grid-cols-2 lg:items-center lg:gap-20">
         <Reveal direction="left" className="relative">
           <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-2xl border border-navy-900/10 shadow-2xl">
-            <Image
-              src="/images/founder/moudze-william-fodouop.jpg"
+            <SitePhoto
+              slot="founder"
+              fallbackSrc="/images/founder/moudze-william-fodouop.jpg"
               alt={`${COMPANY.founder}, ${COMPANY.founderTitle} de Willbric Construction, sur un chantier`}
               fill
               sizes="(max-width: 1024px) 90vw, 480px"

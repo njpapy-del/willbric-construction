@@ -4,7 +4,8 @@ import { useMemo, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Building2, GraduationCap, Home, Hammer, Hospital, Landmark, MapPin, Route, Calendar, Coins } from "lucide-react";
-import { CATEGORY_LABELS, PROJECTS, PROJECT_FILTERS, type ProjectCategory } from "@/data/projects";
+import { CATEGORY_LABELS, PROJECTS, PROJECT_FILTERS, type Project, type ProjectCategory } from "@/data/projects";
+import { usePhotoConfig } from "@/components/photos/PhotosProvider";
 import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
 import { StaggerGroup, StaggerItem } from "@/components/ui/Reveal";
 
@@ -25,11 +26,31 @@ type GalleryProps = {
 
 export function Gallery({ limit, showFilters = true }: GalleryProps) {
   const [active, setActive] = useState<ProjectCategory | "tous">("tous");
+  const photoConfig = usePhotoConfig();
+
+  // Projets d'origine (photo éventuellement remplacée depuis l'admin) + photos ajoutées depuis l'admin.
+  const allProjects = useMemo<Project[]>(
+    () => [
+      ...PROJECTS.map((p) => ({ ...p, image: photoConfig.slots[`realisation:${p.slug}`] || p.image })),
+      ...photoConfig.extras.map<Project>((e) => ({
+        slug: `ajout-${e.id}`,
+        title: e.title,
+        category: e.category,
+        location: e.location,
+        country: "Cameroun",
+        description: "",
+        image: e.src,
+        status: e.status,
+        tone: "navy",
+      })),
+    ],
+    [photoConfig]
+  );
 
   const filtered = useMemo(() => {
-    const list = active === "tous" ? PROJECTS : PROJECTS.filter((p) => p.category === active);
+    const list = active === "tous" ? allProjects : allProjects.filter((p) => p.category === active);
     return limit ? list.slice(0, limit) : list;
-  }, [active, limit]);
+  }, [active, limit, allProjects]);
 
   return (
     <div>
@@ -98,9 +119,12 @@ export function Gallery({ limit, showFilters = true }: GalleryProps) {
                   <h3 className="text-lg font-semibold text-navy-950">{project.title}</h3>
                   <p className="flex items-center gap-1.5 text-xs font-medium text-navy-600">
                     <MapPin size={13} className="text-gold-600" />
-                    {project.location}, {project.country}
+                    {project.location}
+                    {project.location && !project.slug.startsWith("ajout-") ? `, ${project.country}` : ""}
                   </p>
-                  <p className="text-sm leading-relaxed text-navy-700/75">{project.description}</p>
+                  {project.description && (
+                    <p className="text-sm leading-relaxed text-navy-700/75">{project.description}</p>
+                  )}
                   {(project.year || project.budget) && (
                     <div className="mt-auto flex items-center justify-between border-t border-navy-900/8 pt-4 text-xs text-navy-600">
                       {project.year && (
